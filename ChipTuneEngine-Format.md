@@ -1,8 +1,7 @@
-# ChipTune Engine Format
-
 The crown of this header-only library is the `ChipTuneEngine` class. The `ChipTuneEngine` class plays a tune defined in a text file (the file ending doesn't matter at this moment).
+This page outlines the format of a tune file.
 
-## Instrument Definitions
+# Instrument Definitions
 ### Syntax
 ```xml
 instrument <instrument_name> <waveform> [duty_cycle:<pwm_duty_cycle>]
@@ -48,7 +47,7 @@ instrument HIHAT &HIHAT
 instrument STEEL_PAN conv_A:FLUTE_VIB conv_B:SDRUM adsr:1
 ```
 
-## Modulation Envelopes
+# Modulation Envelopes
 ### Syntax
 ```xml
 adsr <adsr_nr> <attack_mode> <attack_ms> <decay_mode> <decay_ms> <sustain_level> <release_mode> <release_ms>
@@ -73,7 +72,7 @@ adsr 2 &ORGAN_2
 adsr 3 LOG 80 LOG 30 50 LOG 10
 ```
 
-## Low Pass Filters
+# Low Pass Filters
 ### Syntax
 ```xml
 filter_lp <filter_lp_nr> [type] [order] [cutoff_frq_mult] [ripple]
@@ -118,6 +117,7 @@ VOLUME <volume>
 Globally sets the (accumulated) volume. This volume is multiplied with every volume level of each note row that comes after it. This can be set multiple times throughout the music.
 
 ## Branching
+### Syntax
 ```xml
 LABEL <label>
 ```
@@ -146,15 +146,17 @@ ENDING 2
 GOTO_TIMES my_label 2
 ```
 In this example, it will play: A, B, A, C, A, D and then move on to the notes below the `GOTO_TIMES` command.
----
+***
 ```xml
 CODA
 ```
 This is a muscial notation that denotes a passage that leads the music to an end. It works like a specialized label.
-
+***
 ```xml
 SEGNO
 ```
+Segno means sign. It is a kind of a musical "goto label".
+
 
 
 Example:
