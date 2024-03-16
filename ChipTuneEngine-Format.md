@@ -1,5 +1,5 @@
-The crown of this header-only library is the `ChipTuneEngine` class. The `ChipTuneEngine` class plays a tune defined in a text file (the file ending doesn't matter at this moment).
-This page outlines the format of a tune file.
+The crown of this header-only library is the `ChipTuneEngine` class. The `ChipTuneEngine` class plays a tune defined in a text file with file extension `*.ct` (for Chip Tune).
+This page outlines the format of such a tune file.
 
 # Instrument Definitions
 ### Syntax
