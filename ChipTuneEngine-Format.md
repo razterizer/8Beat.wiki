@@ -70,19 +70,45 @@ Where
 <level_begin> := 0..100
 <level_end> := 0..100
 ```
-### Chart
+### Charts
 ```
 + 100
-|    d0
-|   .\       s
-|   . \ .________ r0
-|   .  \.        .
-|a1/   d1         \
-| /                \
-|/a0.               \ r1
-+---+---+--------+------> t
-|   |   |        |
-ta  tad tds      tsr
+|     d0
+|    .\        s
+|    . \   ________  
+|    .  \ .        . 
+|   /    \.        \ r0
+|a1/   d1           \
+| /                  \
+|/a0.                 \ r1
++-——-+-——-+--------+—--+---> t
+|    |    |        |   |
+ta   tad  tds      tsr tr
+```
+Here we can see that the pairs `(a1,d0)`, `(d1,s)` and `(s,r0)` internally actually have separate values and they don’t have to be equal, although they normally are. E.g. Normally `a1 = d0` but they can be different, in which case creating a discontinuous jump.
+
+By default the levels are set to:
+```
+a0 = 0
+a1 = d0 = 100
+d1 = s = r0 = 80
+r1 = 0
+```
+That would instead look like a normal ADSR envelope:
+```
++ 100
+|     a1=d0
+|       /\   
+|      /  \   
+|     /    \   d1=s=r0
+|    /      \___________           
+|   /                   \
+|  /                     \
+| /                       \ r1
+|/ a0                      \
++—————--+-—-+---——-——--+---+——---> t
+|       |   |          |   |
+ta      tad tds        tsr tr
 ```
 ### Examples
 ```xml
