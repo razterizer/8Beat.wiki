@@ -85,6 +85,12 @@ Where
 |    |    |        |   |
 ta   tad  tds      tsr tr
 ```
+Where
+* Attack : `t ∈ [ta = 0, tad]`.
+* Decay : `t ∈ (tad, tds]`.
+* Sustain : `t ∈ (tds, tsr]`.
+* Release : `t ∈ (tsr, tr]`.
+
 Here we can see that the pairs `(a1,d0)`, `(d1,s)` and `(s,r0)` internally actually have separate values and they don’t have to be equal, although they normally are. E.g. Normally `a1 = d0` but they can be different, in which case creating a discontinuous jump.
 
 By default the levels are set to:
@@ -109,6 +115,15 @@ That would instead look like a normal ADSR envelope:
 +—————--+-—-+---——-——--+---+——---> t
 |       |   |          |   |
 ta      tad tds        tsr tr
+```
+What's worth to note is that these levels are actually arbitrary, but a normal ADSR is:
+```
+a0 = 0
+a1 = d0 = 100
+d0 > d1
+d1 = s = r0
+r0 > r1
+r1 = 0
 ```
 ### Examples
 ```xml
