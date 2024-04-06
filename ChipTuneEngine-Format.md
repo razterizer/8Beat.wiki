@@ -4,7 +4,7 @@ This page outlines the format of such a tune file.
 # Instrument Definitions
 ### Syntax
 ```xml
-instrument <instrument_name> <waveform> ["duty_cycle:"<pwm_duty_cycle>]
+instrument <instrument_name> <waveform> ["duty_cycle:"<duty_cycle>]
  ["ffx:"<freq_preset_effect>] [afx:<ampl_preset_effect>] ["pfx:"<phase_preset_effect>] 
  ["adsr:"<adsr_id>] ["flp:"<low_pass_filter_id>] ["vol:"<volume>]
 
@@ -24,7 +24,8 @@ instrument <instrument_name> "&"<lib_instrument_name>
  Where
 ```xml
 <instrument_name> := [A-Za-z][A-Za-z0-9]*
-<waveform> := "sine"|"square"|"triangle"|"sawtooth"|"noise"|"pwm" ; pwm uses the duty_cycle attribute.
+<waveform> := "sine"|"square"|"triangle"|"sawtooth"|"noise" ; square and sawtooth uses the duty_cycle attribute. Default values are 0.5 for square wave and 1 for sawtooth wave.
+<duty_cycle> := 0..1
 <volume> := 0..1
 <lib_instrument_name> := "PIANO"|"VIOLIN"|"ORGAN"|"TRUMPET"|"FLUTE"|"GUITAR"|"KICKDRUM"|"SNAREDRUM"|"HIHAT"|"ANVIL" ; Predefined instruments.
 <ffx> := "CONSTANT"|"JET_ENGINE_POWERUP"|"CHIRP_0"|"CHIRP_1"|"CHIRP_2" ; Frequency effect.
@@ -36,7 +37,7 @@ instrument <instrument_name> "&"<lib_instrument_name>
 ```xml
 instrument PIANO ring_mod_A:I0 ring_mod_B:I1 adsr:0
 instrument I0 square adsr:1 flp:0 afx:VIBRATO
-instrument I1 pwm duty_cycle:0.3
+instrument I1 square duty_cycle:0.3
 instrument ORGAN ((0.5, PIANO), (0.2, I0)) flp:0
 instrument FLUTE_VIB &FLUTE ffx:CONSTANT afx:VIBRATO_0 pfx:ZERO vol:0.15
 instrument TRUMPET &TRUMPET ffx:CONSTANT afx:CONSTANT pfx:ZERO vol:0.6
