@@ -6,25 +6,26 @@ This page outlines the format of such a tune file.
 ```xml
 instrument <instrument_name> <waveform> ["duty_cycle:"<duty_cycle>]
  ["ffx:"<freq_preset_effect>] [afx:<ampl_preset_effect>] ["pfx:"<phase_preset_effect>] 
- ["adsr:"<adsr_id>] ["flp:"<low_pass_filter_id>] ["vol:"<volume>]
+ ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
 
 instrument <instrument_name> "ring_mod_A:"<ring_mod_instr_A> "ring_mod_B:"<ring_mod_instr_B>
- ["adsr:"<adsr_id>] ["flp:"<low_pass_filter_id>] ["vol:"<volume>]
+ ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
 
 instrument <instrument_name> "conv_A:"<conv_instr_A> "conv_B:"<conv_instr_B>
- ["adsr:"<adsr_id>] ["flp:"<low_pass_filter_id>] ["vol:"<volume>]
+ ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
 
 instrument <instrument_name> "((" <w0> ", " <instrument_name0> "), (" <w1> ", " <instrument_name1> "), " ... ")"
- ["adsr:"<adsr_id>] ["flp:"<low_pass_filter_id>] ["vol:"<volume>]
+ ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
 
 instrument <instrument_name> "&"<lib_instrument_name>
  ["ffx:"<freq_preset_effect>] ["afx:"<ampl_preset_effect>] ["pfx:"<phase_preset_effect>]
- ["adsr:"<adsr_id>] ["flp:"<low_pass_filter_id>] ["vol:"<volume>]
+ ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
  ```
  Where
 ```xml
 <instrument_name> := [A-Za-z][A-Za-z0-9]*
-<waveform> := "sine"|"square"|"triangle"|"sawtooth"|"noise" ; square and sawtooth uses the duty_cycle attribute. Default values are 0.5 for square wave and 1 for sawtooth wave.
+<waveform> := "sine"|"square"|"triangle"|"sawtooth"|"noise" ; square, triangle and sawtooth uses the duty_cycle attribute. Default values are 0.5 for square wave and triangle wave and 1 for sawtooth wave.
+In the case with the triangle wave, the duty cycle goes from reverse sawtooth wave at 0 to pure triangle wave at 0.5 and regular sawtooth wave at 1.
 <duty_cycle> := 0..1
 <volume> := 0..1
 <lib_instrument_name> := "PIANO"|"VIOLIN"|"ORGAN"|"TRUMPET"|"FLUTE"|"GUITAR"|"KICKDRUM"|"SNAREDRUM"|"HIHAT"|"ANVIL" ; Predefined instruments.
@@ -36,9 +37,9 @@ instrument <instrument_name> "&"<lib_instrument_name>
 ### Examples
 ```xml
 instrument PIANO ring_mod_A:I0 ring_mod_B:I1 adsr:0
-instrument I0 square adsr:1 flp:0 afx:VIBRATO
+instrument I0 square adsr:1 flt:0 afx:VIBRATO
 instrument I1 square duty_cycle:0.3
-instrument ORGAN ((0.5, PIANO), (0.2, I0)) flp:0
+instrument ORGAN ((0.5, PIANO), (0.2, I0)) flt:0
 instrument FLUTE_VIB &FLUTE ffx:CONSTANT afx:VIBRATO_0 pfx:ZERO vol:0.15
 instrument TRUMPET &TRUMPET ffx:CONSTANT afx:CONSTANT pfx:ZERO vol:0.6
 instrument TRUMPET_VIB &TRUMPET ffx:CHIRP_2 afx:VIBRATO_0 pfx:ZERO vol:0.6
@@ -139,15 +140,15 @@ adsr 2 &ORGAN_2
 adsr 3 [LOG 60] [LOG 30] 50 [LOG 10]
 ```
 
-# Low Pass Filters
+# Filters
 ### Syntax
 ```xml
-filter_lp <filter_lp_nr> [type] [order] [cutoff_frq_mult] [ripple]
+filter <filter_nr> [type] [op_type] [order] [cutoff_frq_mult] [bandwidth_frq_mult] [ripple] [normalize]
 ```
 
 ### Examples
 ```xml
-filter_lp 0 Butterworth 2 1.5 0.1
+filter 0 Butterworth LowPass 2 1.5 0 0.1 false
 ```
 
 # Score
