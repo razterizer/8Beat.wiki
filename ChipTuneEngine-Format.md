@@ -143,8 +143,17 @@ adsr 3 [LOG 60] [LOG 30] 50 [LOG 10]
 # Filters
 ### Syntax
 ```xml
-filter <filter_nr> [type] [op_type] [order] [cutoff_frq_mult] [bandwidth_frq_mult] [ripple] [normalize]
+filter <filter_nr> <type> <op_type> <order> <cutoff_frq_mult> <bandwidth_frq_mult> <ripple> <normalize>
 ```
+Where
+```xml
+<filter_nr> := [0-9]+
+<type> := "Butterworth"|"ChebyshevTypeI"|"ChebyshevTypeII"
+<op_type> := "LowPass"|"HighPass"|"BandPass"|"BandStop"
+<order> := 1..
+<normalize> := "false"|"true"
+```
+If `bandwidth_frq_mult` is not to be used, then set it to a value <= 0.
 
 ### Examples
 ```xml
