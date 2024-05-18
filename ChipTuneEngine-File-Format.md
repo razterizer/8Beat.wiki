@@ -1,6 +1,8 @@
 The crown of this header-only library is the `ChipTuneEngine` class. The `ChipTuneEngine` class plays a tune defined in a text file with file extension `*.ct` (for Chip Tune).
 This page outlines the format of such a tune file.
 
+It is important to note that all commands such as `instrument`, `adsr`, `filter` and `params` must have all their operands on a single line for them to be properly parsed.
+
 # Instrument Definitions
 ### Syntax
 ```xml
