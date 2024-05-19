@@ -179,7 +179,7 @@ params <params_nr> ["sample_min:"<sample_range_min>] ["sample_max:"<sample_range
 Where
 ```xml
 <arpeggio> := "(("<t0_ms>, <freq_mult0>"), ("<t1_ms>, <freq_mult1>")," ...")"
-``
+```
 
 
 # Score
