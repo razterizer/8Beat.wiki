@@ -26,8 +26,8 @@ instrument <instrument_name> "&"<lib_instrument_name>
  Where
 ```xml
 <instrument_name> := [A-Za-z][A-Za-z0-9]*
-<waveform> := "sine"|"square"|"triangle"|"sawtooth"|"noise" ; square, triangle and sawtooth uses the duty_cycle attribute. Default values are 0.5 for square wave and triangle wave and 1 for sawtooth wave.
-In the case with the triangle wave, the duty cycle goes from reverse sawtooth wave at 0 to pure triangle wave at 0.5 and regular sawtooth wave at 1.
+<waveform> := "SINE"|"SQUARE"|"TRIANGLE"|"SAWTOOTH"|"NOISE" ; SQUARE, TRIANGLE and SAWTOOTH waveform use the waveform generation params parameter `duty_cycle`. Default values of the duty cycle are 0.5 for SQUARE wave and TRIANGLE wave and 1 for SAWTOOTH wave.
+In the case with the TRIANGLE wave, the duty cycle goes from reverse sawtooth wave at 0 to pure triangle wave at 0.5 and regular sawtooth wave at 1. In the case with the SAWTOOTH wave, the duty cycle goes from 1 (full regular sawtooth) towards 0 which makes the sawtooth teeth thinner and thinner until they basically become "Kronecker delta"-ish style pulses or just a straight line.
 <duty_cycle> := 0..1
 <volume> := 0..1
 <lib_instrument_name> := "PIANO"|"VIOLIN"|"ORGAN"|"TRUMPET"|"FLUTE"|"GUITAR"|"KICKDRUM"|"SNAREDRUM"|"HIHAT"|"ANVIL" ; Predefined instruments.
@@ -39,8 +39,8 @@ In the case with the triangle wave, the duty cycle goes from reverse sawtooth wa
 ### Examples
 ```xml
 instrument PIANO ring_mod_A:I0 ring_mod_B:I1 adsr:0
-instrument I0 square adsr:1 flt:0 afx:VIBRATO_0
-instrument I1 square params:0
+instrument I0 SQUARE adsr:1 flt:0 afx:VIBRATO_0
+instrument I1 SQUARE params:0
 instrument ORGAN ((0.5, PIANO), (0.2, I0)) flt:0
 instrument FLUTE_VIB &FLUTE ffx:CONSTANT afx:VIBRATO_0 pfx:ZERO vol:0.15
 instrument TRUMPET &TRUMPET ffx:CONSTANT afx:CONSTANT pfx:ZERO vol:0.6
