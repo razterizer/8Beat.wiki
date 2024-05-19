@@ -39,7 +39,7 @@ In the case with the triangle wave, the duty cycle goes from reverse sawtooth wa
 ### Examples
 ```xml
 instrument PIANO ring_mod_A:I0 ring_mod_B:I1 adsr:0
-instrument I0 square adsr:1 flt:0 afx:VIBRATO
+instrument I0 square adsr:1 flt:0 afx:VIBRATO_0
 instrument I1 square duty_cycle:0.3
 instrument ORGAN ((0.5, PIANO), (0.2, I0)) flt:0
 instrument FLUTE_VIB &FLUTE ffx:CONSTANT afx:VIBRATO_0 pfx:ZERO vol:0.15
