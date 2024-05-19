@@ -6,7 +6,7 @@ It is important to note that all commands such as `instrument`, `adsr`, `filter`
 # Instrument Definitions
 ### Syntax
 ```xml
-instrument <instrument_name> <waveform> ["duty_cycle:"<duty_cycle>]
+instrument <instrument_name> <waveform> ["params:"<params_id>]
  ["ffx:"<freq_preset_effect>] [afx:<ampl_preset_effect>] ["pfx:"<phase_preset_effect>] 
  ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
 
@@ -40,7 +40,7 @@ In the case with the triangle wave, the duty cycle goes from reverse sawtooth wa
 ```xml
 instrument PIANO ring_mod_A:I0 ring_mod_B:I1 adsr:0
 instrument I0 square adsr:1 flt:0 afx:VIBRATO_0
-instrument I1 square duty_cycle:0.3
+instrument I1 square params:0
 instrument ORGAN ((0.5, PIANO), (0.2, I0)) flt:0
 instrument FLUTE_VIB &FLUTE ffx:CONSTANT afx:VIBRATO_0 pfx:ZERO vol:0.15
 instrument TRUMPET &TRUMPET ffx:CONSTANT afx:CONSTANT pfx:ZERO vol:0.6
@@ -161,6 +161,26 @@ If `bandwidth_frq_mult` is not to be used, then set it to a value <= 0.
 ```xml
 filter 0 Butterworth LowPass 2 1.5 0 0.1 false
 ```
+
+# Waveform Generation Params
+### Syntax
+```xml
+params <params_nr> ["sample_min:"<sample_range_min>] ["sample_max:"<sample_range_max>]
+                   ["duty_cycle:"<duty_cycle>] ["duty_cycle_sweep:"<duty_cycle_sweep>]
+                   ["min_freq_limit:"<min_frequency_limit>]
+                   ["freq_slide_vel:"<freq_slide_vel>] ["freq_slide_acc:"<freq_slide_acc>]
+                   ["vib_depth:"<vibrato_depth>] ["vib_freq:"<vibrato_freq>]
+                   ["vib_freq_vel:"<vibrato_freq_vel>] ["vib_freq_acc:"<vibrato_freq_acc>]
+                   ["vib_freq_acc_max_vel_lim:"<vibrato_freq_acc_max_vel_limit>]
+                   ["noise_flt_order:"<noise_filter_order>] ["noise_flt_rel_bw:"<noise_filter_rel_bw>]
+                   ["noise_flt_slot_dur_s:"<noise_filter_slot_dur_s>]
+                   ["arpeggio:"<arpeggio>]
+```
+Where
+```xml
+<arpeggio> := "(("<t0_ms>, <freq_mult0>"), ("<t1_ms>, <freq_mult1>")," ...")"
+``
+
 
 # Score
 ## Notes
