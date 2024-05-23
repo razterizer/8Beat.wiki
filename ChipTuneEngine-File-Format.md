@@ -255,6 +255,36 @@ This is a muscial notation that denotes a passage that leads the music to an end
 SEGNO
 ```
 Segno means sign. It is a kind of a musical "goto label".
+***
+```xml
+FINE
+```
+Marks the end of branching using `DA_CAPO_AL_FINE` or `DAL_SEGNO_AL_FINE`.
+***
+```xml
+DA_CAPO_AL_FINE
+```
+When the tune reaches this command, it will branch to the beginning of the tune and then play all the way to the `FINE` command/sign.
+***
+```xml
+DA_CAPO_AL_CODA
+```
+When the tune reaches this command, it will branch to the beginning of the tune, then play all the way to the first `TO_CODA` sign and then jumps to `CODA`.
+***
+```xml
+DAL_SEGNO_AL_FINE
+```
+...
+***
+```xml
+DAL_SEGNO_AL_CODA
+```
+***
+```xml
+TO_CODA
+```
+***
+
 
 **To be continued...**
 
