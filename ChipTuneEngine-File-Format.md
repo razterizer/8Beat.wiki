@@ -3,6 +3,8 @@ This page outlines the format of such a tune file.
 
 It is important to note that all commands such as `instrument`, `adsr`, `filter` and `params` must have all their operands on a single line for them to be properly parsed.
 
+Comments starts with either of these characters: `#` or `;`.
+
 # Instrument Definitions
 ### Syntax
 ```xml
@@ -186,7 +188,7 @@ Where
 ## Notes
 ### Syntax
 ```xml
-<pitch> <duration_ms> <instrument>
+<note> := <pitch> <duration_ms> <instrument> ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
 ```
 Where
 ```xml
@@ -302,9 +304,34 @@ END
 ```
 Tells the player to end the tune here.
 
-**To be continued...**
+## Score Table
+### Syntax
+Each row corresponds to one beat. There is no notion of bars here.
+A table row begins with the command:
+```xml
+TAB
+```
 
-Example:
+The syntax for a table row is:
+```xml
+TAB -
+```
+Means a musical pause for all voices.
+```xml
+"TAB |" (<note>|"-") {"|" (<note>|"-")  }* "|"
+```
+See above for definition of `<note>`. This is the EBNF format for a one or multi voice table row.
+A dash between two pipes, i.e. `| - |` means a musical pause for that particular voice.
+
+### Examples
+
+```xml
+TAB | A6 20 HIHAT | - | Gb4 250 ORGAN |
+```
+Here we see that for `VOICE 0` note `A6` is played for a duration of 20 ms and with instrument `HIHAT`.
+Then `VOICE 1` has a musical pause, and finally, for `VOICE 2` a `Gb4` note is played for 250 ms and with instrument `ORGAN`.
+
+## Example Score
 ```xml
 TIME_STEP_MS 50
 NUM_VOICES 3
