@@ -206,14 +206,22 @@ E#5 30 trumpet ; Same pitch as F5.
 NUM_VOICES <num_voices>
 ```
 Sets the number of voices. Can only be set once and before the score begins.
+***
 ```xml
 TIME_STEP_MS <time_step>
 ```
 Time step (tempo) of the song. A shorter value will make the duration of each note row after it shorter. This can be set multiple times throughout the music.
+***
 ```xml
 VOLUME <volume>
 ```
 Globally sets the (accumulated) volume. This volume is multiplied with every volume level of each note row that comes after it. This can be set multiple times throughout the music.
+***
+```xml
+PRINT <mode>
+```
+Where `<mode>` is either `ON` or `OFF`.
+Toggles debug printing of notes played.
 
 ## Branching
 ### Syntax
@@ -284,7 +292,15 @@ DAL_SEGNO_AL_CODA
 TO_CODA
 ```
 ***
-
+```xml
+START
+```
+Tells the player to start the tune from here.
+***
+```xml
+END
+```
+Tells the player to end the tune here.
 
 **To be continued...**
 
