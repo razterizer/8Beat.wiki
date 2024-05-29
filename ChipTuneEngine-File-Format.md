@@ -58,7 +58,7 @@ instrument STEEL_PAN conv_A:FLUTE_VIB conv_B:SDRUM adsr:1
 ```xml
 adsr <adsr_nr> "["<attack_mode> <attack_ms> [<level_begin>] [<level_end>]"]"
                "["<decay_mode> <decay_ms> [<level_begin>] [<level_end>]"]"
-               <sustain_level>
+               "["<sustain_level> [<sustain_max_ms>]"]"
                "["<release_mode> <release_ms> [<level_begin>] [<level_end>]"]"
 adsr <adsr_nr> "&"<lib_adsr_name>
 ```
@@ -71,6 +71,7 @@ Where
 <adsr_mode> := "LIN"|"EXP"|"LOG"
 <attack_ms> := [0-9]+
 <decay_ms> := [0-9]+
+<sustain_max_ms> := [0-9]+
 <release_ms> := [0-9]+
 <sustain_level> := 0..100
 <level_begin> := 0..100
@@ -131,6 +132,139 @@ d1 = s = r0
 r0 > r1
 r1 = 0
 ```
+***
+Compression and Expansion of Intervals:
+Ex0:
+```xml
+t_a               t_ad               t_ds                   t_sr               t_r
+|----- T_a_s ----->|----- T_d_s ----->|----- T_s_max_s ----->|----- T_r_s ----->|
+|-------------------------------- T_dur_s ----------------------------------------------------->|
+
+T_a_s = .10, T_d_s = .10, (T_s_s = *), T_r_s = .10
+t_a = 0, t_ad = .10, t_ds = .20, t_sr = .35, t_r = .45
+T_dur_s = .60
+t_ad = T_a_s = .10
+t_ds = T_a_s + T_d_s = 0.10 + 0.10 = 0.20
+t_sr = T_a_s + T_d_s + T_s_max_s = 0.10 + 0.10 + 0.15 = 0.35
+t_r = T_a_s + T_d_s + T_s_max_s + T_r_s = .10 + .10 + .15 + .10 = .45
+```      
+Ex1:
+```xml
+t_a               t_ad               t_ds               t_sr               t_r
+|----- T_a_s ----->|----- T_d_s ----->|----- T_s_s ----->|----- T_r_s ----->|
+|-------------------------------- T_dur_s --------------------------------->|
+
+T_a_s = .10, T_d_s = .10, (T_s_s = *), T_r_s = .10
+t_a = 0, t_ad = .10, t_ds = .20, t_sr = .30, t_r = .40
+T_dur_s = .40
+T_ads_s = max(T_dur_s - T_r_s, 0) = max(.40 - .10, 0) = 0.30
+t_ad = min(T_ads_s, T_a_s) = min(0.30, 0.10) = 0.10 = T_a_s (original)
+t_ds = min(T_ads_s, T_a_s + T_d_s) = min(0.30, 0.10 + 0.10) = 0.20 = T_a_s + T_d_s (original)
+t_sr = max(t_ds, T_ads_s) = max(0.20, 0.30) = 0.30
+t_r = T_dur_s = 0.40
+```
+Ex2:
+```xml
+|----- T_a_s ----->|----- T_d_s ----->|- T_s_s ->|----- T_r_s ----->|
+|---------------------------- T_dur_s ----------------------------->|
+```      
+Ex3:
+```xml
+|----- T_a_s ----->|----- T_d_s ----->|----- T_r_s ----->|
+|------------------------ T_dur_s ---------------------->|
+
+T_a_s = .10, T_d_s = .10, (T_s_s = *), T_r_s = .10
+```      
+Ex4:
+```xml
+t_a              t_ad      t_ds/t_sr            t_r
+|----- T_a_s ----->|- T_d_s ->|----- T_r_s ----->|
+|-------------------- T_dur_s ------------------>|
+
+T_a_s = .10, T_d_s = .10, (T_s_s = *), T_r_s = .10
+t_a = 0, t_ad = .10, t_ds = .15, t_sr = .15, t_r = .25
+T_dur_s = .25
+T_ads_s = max(T_dur_s - T_r_s, 0) = max(.25 - .10, 0) = 0.15
+t_ad = min(T_ads_s, T_a_s) = min(0.15, 0.10) = 0.10 = T_a_s (original)
+t_ds = min(T_ads_s, T_a_s + T_d_s) = min(0.15, 0.10 + 0.10) = 0.15 < 0.20 = T_a_s + T_d_s
+t_sr = max(t_ds, T_ads_s) = max(0.15, 0.15) = 0.15
+t_r = T_dur_s = 0.25
+```      
+Ex5:
+```xml
+t_a          t_ad/t_ds/t_sr          t_r
+|----- T_a_s ----->|----- T_r_s ----->|
+|-------------- T_dur_s ------------->|
+
+T_a_s = .10, T_d_s = .10, (T_s_s = *), T_r_s = .10
+t_a = 0, t_ad = .10, t_ds = .10, t_sr = .10, t_r = .20
+T_dur_s = .20
+T_ads_s = max(T_dur_s - T_r_s, 0) = max(.20 - .10, 0) = 0.10
+t_ad = min(T_ads_s, T_a_s) = min(0.10, 0.10) = 0.10 = T_a_s (original)
+t_ds = min(T_ads_s, T_a_s + T_d_s) = min(0.10, 0.10 + 0.10) = 0.10 < 0.20 = T_a_s + T_d_s
+t_sr = max(t_ds, T_ads_s) = max(0.10, 0.10) = 0.10
+t_r = T_dur_s = 0.20
+```
+Ex6:
+```xml
+t_a  t_ad/t_ds/t_sr          t_r
+|- T_a_s ->|----- T_r_s ----->|
+|---------- T_dur_s --------->|
+
+T_a_s = .10, T_d_s = .10, (T_s_s = *), T_r_s = .10
+t_a = 0, t_ad = .05, t_ds = .05, t_sr = .05, t_r = .15
+T_dur_s = .15
+T_ads_s = max(T_dur_s - T_r_s, 0) = max(.15 - .10, 0) = 0.05
+t_ad = min(T_ads_s, T_a_s) = min(0.05, 0.10) = 0.05 < 0.10 = T_a_s
+t_ds = min(T_ads_s, T_a_s + T_d_s) = min(0.05, 0.10 + 0.10) = 0.05 < 0.20 = T_a_s + T_d_s
+t_sr = max(t_ds, T_ads_s) = max(0.05, 0.05) = 0.05
+t_r = T_dur_s = 0.15
+```      
+Ex7:
+```xml
+t_a/t_ad/t_ds/t_sr        t_r
+|----- T_r_s ----->|
+|----- T_dur_s --->|
+
+T_a_s = .10, T_d_s = .10, (T_s_s = *), T_r_s = .10
+t_a = 0, t_ad = 0, t_ds = 0, t_sr = 0, t_r = .10
+T_dur_s = .10
+T_ads_s = max(T_dur_s - T_r_s, 0) = max(.10 - .10, 0) = 0
+t_ad = min(T_ads_s, T_a_s) = min(0, 0.10) = 0 < 0.10 = T_a_s
+t_ds = min(T_ads_s, T_a_s + T_d_s) = min(0, 0.10 + 0.10) = 0 < 0.20 = T_a_s + T_d_s
+t_sr = max(t_ds, T_ads_s) = max(0, 0) = 0
+t_r = T_dur_s = 0.10
+```
+Ex8:
+t_a/t_ad/t_ds/t_sr       t_r
+               |- T_r_s ->|
+               |--------->| T_dur_s
+
+T_a_s = .10, T_d_s = .10, (T_s_s = *), T_r_s = .10
+t_a = 0, t_ad = 0, t_ds = 0, t_sr = 0, t_r = .05
+T_dur_s = .05
+T_ads_s = max(T_dur_s - T_r_s, 0) = max(.05 - .10, 0) = 0
+t_ad = min(T_ads_s, T_a_s) = min(0, 0.10) = 0 < 0.10 = T_a_s
+t_ds = min(T_ads_s, T_a_s + T_d_s) = min(0, 0.10 + 0.10) = 0 < 0.20 = T_a_s + T_d_s
+t_sr = max(t_ds, T_ads_s) = max(0, 0) = 0
+t_r = T_dur_s = 0.05
+```
+Ex9:
+```xml
+t_a/t_ad/t_ds/t_sr/t_r
+                    |
+                    | T_dur_s
+
+T_a_s = .10, T_d_s = .10, (T_s_s = *), T_r_s = .10
+t_a = 0, t_ad = 0, t_ds = 0, t_sr = 0, t_r = 0
+T_dur_s = 0
+T_ads_s = max(T_dur_s - T_r_s, 0) = max(0 - .10, 0) = 0
+t_ad = min(T_ads_s, T_a_s) = min(0, 0.10) = 0 < 0.10 = T_a_s
+t_ds = min(T_ads_s, T_a_s + T_d_s) = min(0, 0.10 + 0.10) = 0 < 0.20 = T_a_s + T_d_s
+t_sr = max(t_ds, T_ads_s) = max(0, 0) = 0
+t_r = T_dur_s = 0
+```
+
 ### Examples
 ```xml
 ; Linear attack during 15ms starting at level 0 ending at level 50 (vol: 0.5).
@@ -139,9 +273,9 @@ r1 = 0
 ; Logarithmic release during 100ms.
 adsr 0 [LIN 15 0 50] [EXP 10 100] 50 [LOG 100]
 
-adsr 1 [EXP 16] [EXP 20] 80 [LIN 70]
+adsr 1 [EXP 16] [EXP 20] [80] [LIN 70]
 adsr 2 &ORGAN_2
-adsr 3 [LOG 60] [LOG 30] 50 [LOG 10]
+adsr 3 [LOG 60] [LOG 30] [50 15] [LOG 10]
 ```
 
 # Filters
