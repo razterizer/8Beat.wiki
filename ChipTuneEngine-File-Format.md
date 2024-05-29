@@ -224,8 +224,8 @@ t_r = T_dur_s = 0.15
 Ex7:
 ```xml
 t_a/t_ad/t_ds/t_sr        t_r
-|----- T_r_s ----->|
-|----- T_dur_s --->|
+        |----- T_r_s ----->|
+        |----- T_dur_s --->|
 
 T_a_s = .10, T_d_s = .10, (T_s_s = *), T_r_s = .10
 t_a = 0, t_ad = 0, t_ds = 0, t_sr = 0, t_r = .10
