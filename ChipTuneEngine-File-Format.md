@@ -237,6 +237,7 @@ t_sr = max(t_ds, T_ads_s) = max(0, 0) = 0
 t_r = T_dur_s = 0.10
 ```
 Ex8:
+```xml
 t_a/t_ad/t_ds/t_sr       t_r
                |- T_r_s ->|
                |--------->| T_dur_s
