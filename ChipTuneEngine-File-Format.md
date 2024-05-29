@@ -134,6 +134,7 @@ r1 = 0
 ```
 ***
 Compression and Expansion of Intervals:
+
 Ex0:
 ```xml
 t_a               t_ad               t_ds                   t_sr               t_r
