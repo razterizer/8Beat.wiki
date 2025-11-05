@@ -10,20 +10,20 @@ Comments starts with either of these characters: `#` or `;`.
 ```xml
 instrument <instrument_name> <waveform> ["params:"<params_id>]
  ["ffx:"<freq_preset_effect>] [afx:<ampl_preset_effect>] ["pfx:"<phase_preset_effect>] 
- ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
+ ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["gain:"<gain>]
 
 instrument <instrument_name> "ring_mod_A:"<ring_mod_instr_A> "ring_mod_B:"<ring_mod_instr_B>
- ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
+ ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["gain:"<gain>]
 
 instrument <instrument_name> "conv_A:"<conv_instr_A> "conv_B:"<conv_instr_B>
- ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
+ ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["gain:"<gain>]
 
 instrument <instrument_name> "((" <w0> ", " <instrument_name0> "), (" <w1> ", " <instrument_name1> "), " ... ")"
- ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
+ ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["gain:"<gain>]
 
 instrument <instrument_name> "&"<lib_instrument_name>
  ["ffx:"<freq_preset_effect>] ["afx:"<ampl_preset_effect>] ["pfx:"<phase_preset_effect>]
- ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
+ ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["gain:"<gain>]
  ```
  Where
 ```xml
@@ -31,7 +31,7 @@ instrument <instrument_name> "&"<lib_instrument_name>
 <waveform> := "SINE"|"SQUARE"|"TRIANGLE"|"SAWTOOTH"|"NOISE" ; SQUARE, TRIANGLE and SAWTOOTH waveform use the waveform generation params parameter `duty_cycle`. Default values of the duty cycle are 0.5 for SQUARE wave and TRIANGLE wave and 1 for SAWTOOTH wave.
 In the case with the TRIANGLE wave, the duty cycle goes from reverse sawtooth wave at 0 to pure triangle wave at 0.5 and regular sawtooth wave at 1. In the case with the SAWTOOTH wave, the duty cycle goes from 1 (full regular sawtooth) towards 0 which makes the sawtooth teeth thinner and thinner until they basically become "Kronecker delta"-ish style pulses or just a straight line.
 <duty_cycle> := 0..1
-<volume> := 0..1
+<gain> := 0..1
 <lib_instrument_name> := "PIANO"|"VIOLIN"|"ORGAN"|"TRUMPET"|"FLUTE"|"GUITAR"|"KICKDRUM"|"SNAREDRUM"|"HIHAT"|"ANVIL" ; Predefined instruments.
 <ffx> := "CONSTANT"|"JET_ENGINE_POWERUP"|"CHIRP_0"|"CHIRP_1"|"CHIRP_2" ; Frequency effect.
 <afx> := "CONSTANT"|"JET_ENGINE_POWERUP"|"VIBRATO_0" ; Amplitude effect.
@@ -44,9 +44,9 @@ instrument PIANO ring_mod_A:I0 ring_mod_B:I1 adsr:0
 instrument I0 SQUARE adsr:1 flt:0 afx:VIBRATO_0
 instrument I1 SQUARE params:0
 instrument ORGAN ((0.5, PIANO), (0.2, I0)) flt:0
-instrument FLUTE_VIB &FLUTE ffx:CONSTANT afx:VIBRATO_0 pfx:ZERO vol:0.15
-instrument TRUMPET &TRUMPET ffx:CONSTANT afx:CONSTANT pfx:ZERO vol:0.6
-instrument TRUMPET_VIB &TRUMPET ffx:CHIRP_2 afx:VIBRATO_0 pfx:ZERO vol:0.6
+instrument FLUTE_VIB &FLUTE ffx:CONSTANT afx:VIBRATO_0 pfx:ZERO gain:0.15
+instrument TRUMPET &TRUMPET ffx:CONSTANT afx:CONSTANT pfx:ZERO gain:0.6
+instrument TRUMPET_VIB &TRUMPET ffx:CHIRP_2 afx:VIBRATO_0 pfx:ZERO gain:0.6
 instrument KDRUM &KICKDRUM
 instrument SDRUM &SNAREDRUM
 instrument HIHAT &HIHAT
@@ -269,9 +269,9 @@ t_r = T_dur_s = 0
 
 ### Examples
 ```xml
-; Linear attack during 15ms starting at level 0 ending at level 50 (vol: 0.5).
-; Exponential decay during 10ms starting at level 100 (vol: 1) thus making a discontinuous jump from the attack.
-; Sustain at 50 (vol: 0.5).
+; Linear attack during 15ms starting at level 0 ending at level 50 (gain: 0.5).
+; Exponential decay during 10ms starting at level 100 (gain: 1) thus making a discontinuous jump from the attack.
+; Sustain at 50 (gain: 0.5).
 ; Logarithmic release during 100ms.
 adsr 0 [LIN 15 0 50] [EXP 10 100] 50 [LOG 100]
 
@@ -324,7 +324,7 @@ Where
 ## Notes
 ### Syntax
 ```xml
-<note> := <pitch> <duration_ms> <instrument> ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["vol:"<volume>]
+<note> := <pitch> <duration_ms> <instrument> ["adsr:"<adsr_id>] ["flt:"<filter_id>] ["gain:"<gain>]
 ```
 Where
 ```xml
@@ -351,9 +351,9 @@ TIME_STEP_MS <time_step>
 Time step (tempo) of the song. A shorter value will make the duration of each note row after it shorter. This can be set multiple times throughout the music.
 ***
 ```xml
-VOLUME <volume>
+GAIN <gain>
 ```
-Globally sets the (accumulated) volume. This volume is multiplied with every volume level of each note row that comes after it. This can be set multiple times throughout the music.
+Globally sets the (accumulated) gain. This gain is multiplied with every gain level of each note row that comes after it. This can be set multiple times throughout the music.
 ***
 ```xml
 PRINT <mode>
@@ -475,7 +475,7 @@ NUM_VOICES 3
 
 #TAB | A4 400 STEEL_PAN |
 #END
-VOLUME 1
+GAIN 1
 LABEL lbl0
 TAB | A2 50 KDRUM | C4 250 PIANO adsr:3 |
 TAB -
@@ -503,7 +503,7 @@ TAB -
 TAB -
 TAB -
 ENDING 1
-TAB | A6 20 HIHAT | F#4 250 PIANO | Db4 600 FLUTE_VIB vol:3.5 |
+TAB | A6 20 HIHAT | F#4 250 PIANO | Db4 600 FLUTE_VIB gain:3.5 |
 TAB -
 TAB -
 TAB -
@@ -601,24 +601,24 @@ TAB -
 TAB -
 #DA_CAPO_AL_CODA
 #DAL_SEGNO_AL_CODA
-VOLUME 0.8
+GAIN 0.8
 TAB | A6 20 HIHAT | F#4 120 STEEL_PAN adsr:2 |
 TAB -
 TAB -
 TAB -
-VOLUME 0.6
+GAIN 0.6
 TAB | B4 50 SDRUM |
 TAB -
 TAB -
 TAB -
-VOLUME 0.4
+GAIN 0.4
 TAB | A6 20 HIHAT | G5 350 STEEL_PAN adsr:3 |
 TAB -
 TAB -
 TAB -
 CODA
 TIME_STEP_MS 150
-VOLUME 0.2
+GAIN 0.2
 TAB | A2 50 KDRUM |
 TAB -
 TAB -
