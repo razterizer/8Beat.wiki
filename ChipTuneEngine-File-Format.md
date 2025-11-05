@@ -76,6 +76,7 @@ Where
 <sustain_level> := 0..100
 <level_begin> := 0..100
 <level_end> := 0..100
+<lib_adsr_name> := "PIANO_0"|"PIANO_1"|"PIANO_2"|"PIANO_3"|"VIOLIN_0"|"VIOLIN_1"|"VIOLIN_2"|"VIOLIN_3"|"ORGAN_0"|"ORGAN_1"|"ORGAN_2"|"ORGAN_3"|"ORGAN_4"|"TRUMPET_0"|"TRUMPET_1"|"TRUMPET_2"|"TRUMPET_3"|"TRUMPET_4"|"FLUTE_0"|"FLUTE_1"|"FLUTE_2"|"FLUTE_3"|"GUITAR"|"KICKDRUM"|"SNAREDRUM"|"HIHAT"
 ```
 ### Charts
 ```
